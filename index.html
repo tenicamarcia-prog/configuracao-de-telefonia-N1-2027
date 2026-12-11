@@ -483,27 +483,99 @@
     .video-caption strong { color: #F5F3FF; font-size: .88rem; }
     .video-caption span { color: #c4b5fd; font-size: .78rem; }
 
-    .pdf-pages, .pdf-page-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.15rem;
+    .pdf-viewer {
       margin-top: 1.25rem;
+      background: rgba(7, 11, 29, .88);
+      border: 1px solid rgba(36, 59, 123, .82);
+      border-radius: 1rem;
+      padding: 1.1rem;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, .48);
+    }
+    .pdf-viewer-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: .75rem;
+      padding-bottom: .85rem;
+      border-bottom: 1px solid rgba(36, 59, 123, .55);
+      margin-bottom: 1rem;
+    }
+    .pdf-counter {
+      font-family: "JetBrains Mono", monospace;
+      font-size: .86rem; color: #c4b5fd;
+    }
+    .pdf-counter strong { color: #F5F3FF; font-size: 1rem; }
+    .pdf-viewer-actions { display: flex; gap: .55rem; }
+    .pdf-nav-btn {
+      padding: .5rem 1rem; border-radius: .7rem;
+      border: 1px solid rgba(109, 40, 217, .6);
+      background: rgba(109, 40, 217, .22); color: #F5F3FF;
+      font-weight: 700; font-size: .84rem; cursor: pointer;
+      transition: all .2s ease;
+    }
+    .pdf-nav-btn:hover:not(:disabled) {
+      background: linear-gradient(135deg, #6D28D9, #4c1d95);
+      transform: translateY(-1px);
+    }
+    .pdf-nav-btn:disabled { opacity: .35; cursor: not-allowed; }
+    .pdf-stage {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 320px;
+      padding: .5rem 3.25rem;
+      background: rgba(4, 7, 18, .65);
+      border-radius: .85rem;
     }
     .pdf-page {
+      display: none;
       width: auto;
       max-width: 100%;
-      max-height: 460px;
+      max-height: 70vh;
       height: auto;
       object-fit: contain;
-      display: block;
       margin: 0 auto;
-      border-radius: .75rem;
+      border-radius: .65rem;
       border: 1px solid rgba(36, 59, 123, .78);
       background: #070B1D;
       cursor: zoom-in;
-      transition: transform .2s ease, border-color .2s ease;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, .55);
     }
-    .pdf-page:hover { transform: translateY(-2px); border-color: #6D28D9; }
+    .pdf-page.active { display: block; animation: pdfFadeIn .24s ease; }
+    @keyframes pdfFadeIn {
+      from { opacity: 0; transform: translateX(12px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .pdf-side-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(109, 40, 217, .7);
+      background: rgba(18, 26, 61, .92); color: #F5F3FF;
+      font-size: 1.5rem; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .2s ease; z-index: 2;
+    }
+    .pdf-side-arrow.pdf-prev { left: .65rem; }
+    .pdf-side-arrow.pdf-next { right: .65rem; }
+    .pdf-side-arrow:hover:not(:disabled) { background: #6D28D9; transform: translateY(-50%) scale(1.06); }
+    .pdf-side-arrow:disabled { opacity: .28; cursor: not-allowed; }
+    .pdf-steps {
+      display: flex; gap: .4rem; overflow-x: auto; padding-top: .9rem;
+      justify-content: center; flex-wrap: wrap;
+    }
+    .pdf-step-pill {
+      min-width: 32px; height: 32px; padding: 0 .5rem;
+      border-radius: .55rem; border: 1px solid rgba(36, 59, 123, .75);
+      background: rgba(18, 26, 61, .75); color: #c4b5fd;
+      font-family: "JetBrains Mono", monospace; font-size: .78rem; font-weight: 700;
+      cursor: pointer; transition: all .18s ease;
+    }
+    .pdf-step-pill:hover { border-color: #6D28D9; color: #F5F3FF; }
+    .pdf-step-pill.active {
+      background: #6D28D9; border-color: #a78bfa; color: #F5F3FF;
+      box-shadow: 0 4px 12px rgba(109, 40, 217, .45);
+    }
+    @media (max-width: 640px) {
+      .pdf-stage { padding: .35rem .35rem; }
+      .pdf-side-arrow { width: 34px; height: 34px; font-size: 1.2rem; }
+    }
 
     .tab-content-panel table {
       width: 100%; border-collapse: collapse; margin: 1rem 0;
@@ -1028,25 +1100,39 @@
           <div class="eyebrow">10 // DOCUMENTO ORIGINAL</div>
           <h2>Configuração telefonia — THOR e manual</h2>
           <p class="pdf-intro"><strong>Passo a passo original, página por página.</strong> As páginas são exibidas inteiras, mantendo as imagens, anotações e instruções do PDF sem recortes. Role para acompanhar todo o documento.</p>
-          <div class="pdf-page-list">
-<img class="pdf-page" src="pdf-pages/manual-config-01.png" alt="Página 1 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-02.png" alt="Página 2 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-03.png" alt="Página 3 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-04.png" alt="Página 4 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-05.png" alt="Página 5 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-06.png" alt="Página 6 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-07.png" alt="Página 7 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-08.png" alt="Página 8 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-09.png" alt="Página 9 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-10.png" alt="Página 10 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-11.png" alt="Página 11 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-12.png" alt="Página 12 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-13.png" alt="Página 13 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-14.png" alt="Página 14 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-15.png" alt="Página 15 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-16.png" alt="Página 16 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-17.png" alt="Página 17 de 18 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/manual-config-18.png" alt="Página 18 de 18 do documento original" decoding="async">
+          <div class="pdf-viewer" data-total="18">
+  <div class="pdf-viewer-bar">
+    <div class="pdf-counter">Passo <strong class="pdf-cur">1</strong> de <span>18</span></div>
+    <div class="pdf-viewer-actions">
+      <button type="button" class="pdf-nav-btn pdf-prev" disabled>← Anterior</button>
+      <button type="button" class="pdf-nav-btn pdf-next">Próximo passo →</button>
+    </div>
+  </div>
+  <div class="pdf-stage">
+    <button type="button" class="pdf-side-arrow pdf-prev" aria-label="Passo anterior" disabled>‹</button>
+<img class="pdf-page active" src="pdf-pages/manual-config-01.png" alt="Passo 1 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-02.png" alt="Passo 2 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-03.png" alt="Passo 3 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-04.png" alt="Passo 4 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-05.png" alt="Passo 5 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-06.png" alt="Passo 6 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-07.png" alt="Passo 7 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-08.png" alt="Passo 8 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-09.png" alt="Passo 9 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-10.png" alt="Passo 10 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-11.png" alt="Passo 11 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-12.png" alt="Passo 12 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-13.png" alt="Passo 13 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-14.png" alt="Passo 14 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-15.png" alt="Passo 15 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-16.png" alt="Passo 16 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-17.png" alt="Passo 17 de 18" decoding="async">
+<img class="pdf-page" src="pdf-pages/manual-config-18.png" alt="Passo 18 de 18" decoding="async">
+    <button type="button" class="pdf-side-arrow pdf-next" aria-label="Próximo passo">›</button>
+  </div>
+  <div class="pdf-steps" aria-label="Ir para o passo">
+<button type="button" class="pdf-step-pill active" data-step="0">1</button><button type="button" class="pdf-step-pill" data-step="1">2</button><button type="button" class="pdf-step-pill" data-step="2">3</button><button type="button" class="pdf-step-pill" data-step="3">4</button><button type="button" class="pdf-step-pill" data-step="4">5</button><button type="button" class="pdf-step-pill" data-step="5">6</button><button type="button" class="pdf-step-pill" data-step="6">7</button><button type="button" class="pdf-step-pill" data-step="7">8</button><button type="button" class="pdf-step-pill" data-step="8">9</button><button type="button" class="pdf-step-pill" data-step="9">10</button><button type="button" class="pdf-step-pill" data-step="10">11</button><button type="button" class="pdf-step-pill" data-step="11">12</button><button type="button" class="pdf-step-pill" data-step="12">13</button><button type="button" class="pdf-step-pill" data-step="13">14</button><button type="button" class="pdf-step-pill" data-step="14">15</button><button type="button" class="pdf-step-pill" data-step="15">16</button><button type="button" class="pdf-step-pill" data-step="16">17</button><button type="button" class="pdf-step-pill" data-step="17">18</button>
+  </div>
 </div>
         </div>
       
@@ -1057,16 +1143,30 @@
           <div class="eyebrow">11 // DOCUMENTO ORIGINAL</div>
           <h2>Verificar telefonia na ONU</h2>
           <p class="pdf-intro"><strong>Passo a passo original, página por página.</strong> As páginas permanecem completas e na ordem do documento.</p>
-          <div class="pdf-page-list">
-<img class="pdf-page" src="pdf-pages/verificar-onu-1.png" alt="Página 1 de 9 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/verificar-onu-2.png" alt="Página 2 de 9 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/verificar-onu-3.png" alt="Página 3 de 9 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/verificar-onu-4.png" alt="Página 4 de 9 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/verificar-onu-5.png" alt="Página 5 de 9 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/verificar-onu-6.png" alt="Página 6 de 9 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/verificar-onu-7.png" alt="Página 7 de 9 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/verificar-onu-8.png" alt="Página 8 de 9 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/verificar-onu-9.png" alt="Página 9 de 9 do documento original" decoding="async">
+          <div class="pdf-viewer" data-total="9">
+  <div class="pdf-viewer-bar">
+    <div class="pdf-counter">Passo <strong class="pdf-cur">1</strong> de <span>9</span></div>
+    <div class="pdf-viewer-actions">
+      <button type="button" class="pdf-nav-btn pdf-prev" disabled>← Anterior</button>
+      <button type="button" class="pdf-nav-btn pdf-next">Próximo passo →</button>
+    </div>
+  </div>
+  <div class="pdf-stage">
+    <button type="button" class="pdf-side-arrow pdf-prev" aria-label="Passo anterior" disabled>‹</button>
+<img class="pdf-page active" src="pdf-pages/verificar-onu-1.png" alt="Passo 1 de 9" decoding="async">
+<img class="pdf-page" src="pdf-pages/verificar-onu-2.png" alt="Passo 2 de 9" decoding="async">
+<img class="pdf-page" src="pdf-pages/verificar-onu-3.png" alt="Passo 3 de 9" decoding="async">
+<img class="pdf-page" src="pdf-pages/verificar-onu-4.png" alt="Passo 4 de 9" decoding="async">
+<img class="pdf-page" src="pdf-pages/verificar-onu-5.png" alt="Passo 5 de 9" decoding="async">
+<img class="pdf-page" src="pdf-pages/verificar-onu-6.png" alt="Passo 6 de 9" decoding="async">
+<img class="pdf-page" src="pdf-pages/verificar-onu-7.png" alt="Passo 7 de 9" decoding="async">
+<img class="pdf-page" src="pdf-pages/verificar-onu-8.png" alt="Passo 8 de 9" decoding="async">
+<img class="pdf-page" src="pdf-pages/verificar-onu-9.png" alt="Passo 9 de 9" decoding="async">
+    <button type="button" class="pdf-side-arrow pdf-next" aria-label="Próximo passo">›</button>
+  </div>
+  <div class="pdf-steps" aria-label="Ir para o passo">
+<button type="button" class="pdf-step-pill active" data-step="0">1</button><button type="button" class="pdf-step-pill" data-step="1">2</button><button type="button" class="pdf-step-pill" data-step="2">3</button><button type="button" class="pdf-step-pill" data-step="3">4</button><button type="button" class="pdf-step-pill" data-step="4">5</button><button type="button" class="pdf-step-pill" data-step="5">6</button><button type="button" class="pdf-step-pill" data-step="6">7</button><button type="button" class="pdf-step-pill" data-step="7">8</button><button type="button" class="pdf-step-pill" data-step="8">9</button>
+  </div>
 </div>
         </div>
       
@@ -1077,12 +1177,26 @@
           <div class="eyebrow">12 // DOCUMENTO ORIGINAL</div>
           <h2>Telefonia OLT ZTE</h2>
           <p class="pdf-intro"><strong>Passo a passo original, página por página.</strong> Inclui o material completo de configuração da OLT e do serviço SIP.</p>
-          <div class="pdf-page-list">
-<img class="pdf-page" src="pdf-pages/olt-zte-1.png" alt="Página 1 de 5 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/olt-zte-2.png" alt="Página 2 de 5 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/olt-zte-3.png" alt="Página 3 de 5 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/olt-zte-4.png" alt="Página 4 de 5 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/olt-zte-5.png" alt="Página 5 de 5 do documento original" decoding="async">
+          <div class="pdf-viewer" data-total="5">
+  <div class="pdf-viewer-bar">
+    <div class="pdf-counter">Passo <strong class="pdf-cur">1</strong> de <span>5</span></div>
+    <div class="pdf-viewer-actions">
+      <button type="button" class="pdf-nav-btn pdf-prev" disabled>← Anterior</button>
+      <button type="button" class="pdf-nav-btn pdf-next">Próximo passo →</button>
+    </div>
+  </div>
+  <div class="pdf-stage">
+    <button type="button" class="pdf-side-arrow pdf-prev" aria-label="Passo anterior" disabled>‹</button>
+<img class="pdf-page active" src="pdf-pages/olt-zte-1.png" alt="Passo 1 de 5" decoding="async">
+<img class="pdf-page" src="pdf-pages/olt-zte-2.png" alt="Passo 2 de 5" decoding="async">
+<img class="pdf-page" src="pdf-pages/olt-zte-3.png" alt="Passo 3 de 5" decoding="async">
+<img class="pdf-page" src="pdf-pages/olt-zte-4.png" alt="Passo 4 de 5" decoding="async">
+<img class="pdf-page" src="pdf-pages/olt-zte-5.png" alt="Passo 5 de 5" decoding="async">
+    <button type="button" class="pdf-side-arrow pdf-next" aria-label="Próximo passo">›</button>
+  </div>
+  <div class="pdf-steps" aria-label="Ir para o passo">
+<button type="button" class="pdf-step-pill active" data-step="0">1</button><button type="button" class="pdf-step-pill" data-step="1">2</button><button type="button" class="pdf-step-pill" data-step="2">3</button><button type="button" class="pdf-step-pill" data-step="3">4</button><button type="button" class="pdf-step-pill" data-step="4">5</button>
+  </div>
 </div>
         </div>
       
@@ -1093,8 +1207,22 @@
           <div class="eyebrow">13 // DOCUMENTO ORIGINAL</div>
           <h2>Dúvidas de telefonia</h2>
           <p class="pdf-intro"><strong>Referência original completa.</strong> Página mantida inteira, sem corte.</p>
-          <div class="pdf-page-list">
-<img class="pdf-page" src="pdf-pages/duvidas-1.png" alt="Página 1 de 1 do documento original" decoding="async">
+          <div class="pdf-viewer" data-total="1">
+  <div class="pdf-viewer-bar">
+    <div class="pdf-counter">Passo <strong class="pdf-cur">1</strong> de <span>1</span></div>
+    <div class="pdf-viewer-actions">
+      <button type="button" class="pdf-nav-btn pdf-prev" disabled>← Anterior</button>
+      <button type="button" class="pdf-nav-btn pdf-next" disabled>Próximo passo →</button>
+    </div>
+  </div>
+  <div class="pdf-stage">
+    <button type="button" class="pdf-side-arrow pdf-prev" aria-label="Passo anterior" disabled>‹</button>
+<img class="pdf-page active" src="pdf-pages/duvidas-1.png" alt="Passo 1 de 1" decoding="async">
+    <button type="button" class="pdf-side-arrow pdf-next" aria-label="Próximo passo" disabled>›</button>
+  </div>
+  <div class="pdf-steps" aria-label="Ir para o passo">
+<button type="button" class="pdf-step-pill active" data-step="0">1</button>
+  </div>
 </div>
         </div>
       
@@ -1105,10 +1233,24 @@
           <div class="eyebrow">14 // DOCUMENTO ORIGINAL</div>
           <h2>Códigos de respostas SIP</h2>
           <p class="pdf-intro"><strong>Referência completa.</strong> Páginas originais do documento Tip Brasil, exibidas sem recorte.</p>
-          <div class="pdf-page-list">
-<img class="pdf-page" src="pdf-pages/sip-codes-1.png" alt="Página 1 de 3 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/sip-codes-2.png" alt="Página 2 de 3 do documento original" decoding="async">
-<img class="pdf-page" src="pdf-pages/sip-codes-3.png" alt="Página 3 de 3 do documento original" decoding="async">
+          <div class="pdf-viewer" data-total="3">
+  <div class="pdf-viewer-bar">
+    <div class="pdf-counter">Passo <strong class="pdf-cur">1</strong> de <span>3</span></div>
+    <div class="pdf-viewer-actions">
+      <button type="button" class="pdf-nav-btn pdf-prev" disabled>← Anterior</button>
+      <button type="button" class="pdf-nav-btn pdf-next">Próximo passo →</button>
+    </div>
+  </div>
+  <div class="pdf-stage">
+    <button type="button" class="pdf-side-arrow pdf-prev" aria-label="Passo anterior" disabled>‹</button>
+<img class="pdf-page active" src="pdf-pages/sip-codes-1.png" alt="Passo 1 de 3" decoding="async">
+<img class="pdf-page" src="pdf-pages/sip-codes-2.png" alt="Passo 2 de 3" decoding="async">
+<img class="pdf-page" src="pdf-pages/sip-codes-3.png" alt="Passo 3 de 3" decoding="async">
+    <button type="button" class="pdf-side-arrow pdf-next" aria-label="Próximo passo">›</button>
+  </div>
+  <div class="pdf-steps" aria-label="Ir para o passo">
+<button type="button" class="pdf-step-pill active" data-step="0">1</button><button type="button" class="pdf-step-pill" data-step="1">2</button><button type="button" class="pdf-step-pill" data-step="2">3</button>
+  </div>
 </div>
         </div>
       
@@ -1365,6 +1507,39 @@
           lbImg.alt = img.alt || "Manual";
           lb.classList.add("open");
         });
+      });
+
+      document.querySelectorAll(".pdf-viewer").forEach((viewer) => {
+        const pages = [...viewer.querySelectorAll(".pdf-page")];
+        const pills = [...viewer.querySelectorAll(".pdf-step-pill")];
+        const prevBtns = [...viewer.querySelectorAll(".pdf-prev")];
+        const nextBtns = [...viewer.querySelectorAll(".pdf-next")];
+        const curEl = viewer.querySelector(".pdf-cur");
+        let idx = 0;
+
+        function goTo(newIdx) {
+          idx = Math.max(0, Math.min(newIdx, pages.length - 1));
+          pages.forEach((p, i) => p.classList.toggle("active", i === idx));
+          pills.forEach((p, i) => p.classList.toggle("active", i === idx));
+          if (curEl) curEl.textContent = String(idx + 1);
+          prevBtns.forEach((b) => { b.disabled = idx === 0; });
+          nextBtns.forEach((b) => { b.disabled = idx === pages.length - 1; });
+        }
+
+        prevBtns.forEach((b) => b.addEventListener("click", () => goTo(idx - 1)));
+        nextBtns.forEach((b) => b.addEventListener("click", () => goTo(idx + 1)));
+        pills.forEach((p) => p.addEventListener("click", () => goTo(Number(p.dataset.step))));
+        viewer._goTo = goTo;
+        viewer._getIdx = () => idx;
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (lb.classList.contains("open")) return;
+        const activePanel = document.querySelector(".tab-content-panel.active");
+        const viewer = activePanel?.querySelector(".pdf-viewer");
+        if (!viewer || !viewer._goTo) return;
+        if (e.key === "ArrowRight") viewer._goTo(viewer._getIdx() + 1);
+        if (e.key === "ArrowLeft") viewer._goTo(viewer._getIdx() - 1);
       });
     });
   </script>
